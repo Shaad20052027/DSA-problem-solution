@@ -13,12 +13,13 @@ class Solution {
                 continue;
             int n1 = nums[i];
             int target = -n1;
-            twoSum(nums, target, i + 1, n - 1);
+            twosum(nums, target, i + 1, n - 1);
         }
         return result;
     }
 
-    public void twoSum(int[] nums, int target, int i, int j) {
+    private void twosum(int[] nums, int target, int i, int j) {
+        
         while (i < j) {
             int sum = nums[i] + nums[j];
             if (sum < target) {
