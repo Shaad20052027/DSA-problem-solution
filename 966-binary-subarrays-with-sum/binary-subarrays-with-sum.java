@@ -1,21 +1,18 @@
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
-        return atmost(nums, goal) - atmost(nums,goal - 1);
-    }
-    private int atmost(int[] nums, int k){
-        if(k < 0){
-            return 0;
-        }
-        int left = 0, right = 0, count = 0,sum = 0;
-        while(right < nums.length){
-            sum = sum + nums[right];
-            while(sum > k){
-                sum = sum - nums[left];
-                left++;
+        int n = nums.length;
+        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1);
+        int ans = 0;
+        int prefixsum = 0;
+        for(int i : nums){
+            prefixsum += i;
+            int target = prefixsum - goal;
+            if(map.containsKey(target)){
+                ans += map.get(target);
             }
-            count = count + (right - left)+1;
-            right++;
+            map.put(prefixsum, map.getOrDefault(prefixsum, 0) + 1);
         }
-        return count;
+        return ans;
     }
 }
